@@ -1,0 +1,10 @@
+Place your assets here:
+- assets/images/ (75 photos)
+- assets/videos/ (1 video)
+- assets/music/ (background audio)
+- assets/icons/ (optional)
+
+Optional (recommended):
+- assets/images/manifest.json listing photo filenames to ensure auto-loading.
+- assets/videos/manifest.json listing video filenames to ensure auto-loading.
+

@@ -1,0 +1,80 @@
+/* Neon UI */
+.neon{
+  text-shadow: 0 0 18px rgba(255,77,163,.65);
+}
+
+/* Floating hearts background */
+@keyframes floatHeart{
+  0%{ transform: translate3d(0, 10vh, 0) scale(.8) rotate(0deg); opacity:0; }
+  10%{ opacity:.9; }
+  100%{ transform: translate3d(var(--dx), -12vh, 0) scale(1.15) rotate(22deg); opacity:0; }
+}
+
+/* Intro balloons */
+@keyframes balloonRise{
+  0%{ transform: translateY(90vh) scale(.9); opacity:0; }
+  10%{ opacity:1; }
+  100%{ transform: translateY(-120vh) scale(1.05); opacity:.95; }
+}
+
+.balloons{
+  position:absolute; inset:0;
+  pointer-events:none;
+}
+.balloons .balloon{
+  position:absolute;
+  bottom:-12vh;
+  width: 64px;
+  height: 88px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.55), rgba(255,255,255,0) 35%),
+              linear-gradient(135deg, rgba(255,77,163,.95), rgba(255,119,200,.7));
+  box-shadow: 0 0 30px rgba(255,77,163,.35);
+  animation: balloonRise var(--dur) ease-in forwards;
+  filter: saturate(1.1);
+}
+.balloons .balloon:after{
+  content:'';
+  position:absolute;
+  left:50%;
+  bottom:-30px;
+  width:2px;
+  height: 44px;
+  background: rgba(255,196,227,.45);
+  transform: translateX(-50%);
+  border-radius:2px;
+}
+
+/* Heart explosion */
+@keyframes heartPop{
+  0%{ transform: translate(-50%, -50%) scale(.1); opacity:0; }
+  20%{ opacity:1; }
+  100%{ transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(14deg); opacity:0; }
+}
+
+/* Increase heart particle size (fix: hearts were tiny) */
+.heartParticle{
+  position:absolute;
+  left:50%; top:50%;
+  color: var(--pink3);
+  text-shadow: 0 0 22px rgba(255,77,163,.7);
+  font-size: 24px;
+  filter: drop-shadow(0 0 16px rgba(255,77,163,.55));
+  animation: heartPop var(--dur) ease-out forwards;
+}
+
+/* Polaroid cards */
+@keyframes polaroidFloat{
+  0%,100%{ transform: translateY(0) rotate(var(--rot)); }
+  50%{ transform: translateY(-6px) rotate(calc(var(--rot) * 1)); }
+}
+
+/* Timeline */
+@keyframes glowPulse{
+  0%,100%{ box-shadow: 0 0 0 0 rgba(255,77,163,.35), 0 0 24px rgba(255,77,163,.25); }
+  50%{ box-shadow: 0 0 0 8px rgba(255,77,163,.10), 0 0 34px rgba(255,77,163,.35); }
+}
+
+/* AOS fallback */
+[data-aos]{ transition-duration: 650ms !important; }
+
